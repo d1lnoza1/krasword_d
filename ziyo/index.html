@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krossvord Studio — Interaktiv O'yin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="header-card">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div>
+          <h1>Krossvord Studio</h1>
+          <p class="subtitle">10×10 katakli intellektual o'yin — har 5 ta topilgan so'zga +1 podskaska</p>
+        </div>
+      </div>
+
+      <div class="metrics-bar">
+        <div class="metric-pill">
+          <span class="metric-label">Vaqt</span>
+          <strong id="timer-text" class="mono">00:00</strong>
+        </div>
+
+        <div class="time-controls">
+          <button id="btn-stop" class="btn btn-warn" type="button">Stop</button>
+          <button id="btn-start" class="btn btn-primary" type="button" disabled>Boshlash</button>
+        </div>
+
+        <div class="metric-pill">
+          <span class="metric-label">Podskaska</span>
+          <strong id="hints-text" class="mono">3</strong>
+        </div>
+
+        <div class="metric-pill">
+          <span class="metric-label">Bajarildi</span>
+          <strong id="progress-text" class="mono">0 / 10</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <section class="panel board-panel">
+        <div class="clue-spotlight" id="active-clue-banner">
+          <span class="direction-chip" id="active-clue-tag">1-SAVOL · GORIZONTAL</span>
+          <span id="active-clue-text" class="spotlight-text">Savol yuklanmoqda...</span>
+        </div>
+
+        <div class="board-stage">
+          <div class="board-frame">
+            <div id="grid" class="grid" aria-label="Krossvord kataklari"></div>
+          </div>
+
+          <div id="paused-overlay" class="paused-overlay" hidden>
+            <div class="paused-box">
+              <span class="paused-badge">STOP REJIMI</span>
+              <strong id="paused-clue-title">1-savol · GORIZONTAL</strong>
+              <p id="paused-clue-desc">Savol yuklanmoqda...</p>
+              <button id="btn-resume-overlay" class="btn btn-primary" type="button">Boshlash</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button id="btn-check" class="btn btn-primary" type="button">Tekshirish</button>
+          <button id="btn-hint" class="btn btn-secondary" type="button">
+            Podskaska (<span id="btn-hint-count" class="mono">3</span>)
+          </button>
+          <button id="btn-reveal" class="btn btn-success" type="button">Javoblarni ochish</button>
+          <button id="btn-clear" class="btn btn-ghost" type="button">Tozalash</button>
+        </div>
+
+        <div id="status" class="status-banner" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside id="clues-panel" class="panel clues-panel" aria-label="Krossvord savollari">
+        <div id="clues-all-wrapper" class="clues-all-wrapper">
+          <div class="clues-section">
+            <div class="section-heading">
+              <h2>Gorizontal savollar</h2>
+              <span class="count-tag">5 ta</span>
+            </div>
+            <ul id="across-list" class="clue-list"></ul>
+          </div>
+
+          <div class="clues-section">
+            <div class="section-heading">
+              <h2>Vertikal savollar</h2>
+              <span class="count-tag">5 ta</span>
+            </div>
+            <ul id="down-list" class="clue-list"></ul>
+          </div>
+        </div>
+
+        <div id="clues-stopped-wrapper" class="clues-stopped-wrapper" hidden>
+          <div class="section-heading">
+            <h2>Joriy savol</h2>
+            <span class="count-tag">STOP</span>
+          </div>
+          <div id="stopped-single-clue" class="stopped-clue-card"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Barcha so'zlar topilganda chiqadigan animatsiyali tabrik oynasi -->
+  <div id="victory-modal" class="victory-modal" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
+    <div class="victory-card">
+      <div class="victory-trophy" aria-hidden="true">🏆</div>
+      <h2 id="victory-title">Ajoyib natija!</h2>
+      <p class="victory-desc">Barcha 10 ta krossvord so'zini muvaffaqiyatli topdingiz.</p>
+
+      <div class="victory-stats">
+        <div class="victory-stat">
+          <span>Sarflangan vaqt</span>
+          <strong id="victory-time" class="mono">00:00</strong>
+        </div>
+        <div class="victory-stat">
+          <span>Topilgan so'zlar</span>
+          <strong class="mono">10 / 10</strong>
+        </div>
+      </div>
+
+      <div class="victory-actions">
+        <button id="btn-replay" class="btn btn-primary" type="button">Yana o'ynash</button>
+        <button id="btn-close-victory" class="btn btn-ghost" type="button">Krossvordni ko'rish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
